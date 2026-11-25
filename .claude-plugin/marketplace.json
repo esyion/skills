@@ -1,0 +1,30 @@
+{
+  "name": "esyion-skills",
+  "owner": {
+    "name": "esyion"
+  },
+  "metadata": {
+    "description": "esyion's Claude Code skills marketplace",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "precision-search",
+      "description": "Syntax-anchored precise search: replace bare-word grep with structural anchors (fn\\(, \"key\":, <Comp, ^ERROR) for one-hit, low-noise results across code, docs, logs and config.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/precision-search"
+      ]
+    },
+    {
+      "name": "china-color-palette",
+      "description": "中国传统色彩配色专家：基于 526 色真实色库生成可落地的配色方案（HEX/RGB/CMYK/五行归属/文化说明/面积占比/WCAG 对比度），可生成 CSS/Tailwind/SVG 色卡。色值一律由脚本从色库取出，不估算。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/china-color-palette"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# esyion skills
+
+A marketplace repository of [Claude Code](https://code.claude.com) skills — one repo, many skills, installable individually as plugins or via the [skills CLI](https://github.com/vercel-labs/skills).
+
+| Skill | What it does | Standalone repo |
+|---|---|---|
+| [precision-search](skills/precision-search/) | Syntax-anchored search: replace bare-word grep with structural anchors (`fn\(`, `"key":`, `<Comp`, `^ERROR`) for one-hit, low-noise results — code, docs, logs, config | [esyion/precision-search](https://github.com/esyion/precision-search) |
+| [china-color-palette](skills/china-color-palette/) | 中国传统色彩配色专家：526 色真实色库驱动的配色方案（HEX/RGB/CMYK/五行/对比度），可生成 CSS/Tailwind/SVG 色卡 | [esyion/china-color-palette](https://github.com/esyion/china-color-palette) |
+
+Each skill's full documentation, evals, and examples live in its standalone repo; this marketplace ships the installable skill bundles.
+
+**简体中文** 说明见 [README.zh-CN.md](README.zh-CN.md)。
+
+## Install
+
+### Claude Code plugin marketplace
+
+```bash
+/plugin marketplace add esyion/skills
+```
+
+Then install individually:
+
+```bash
+/plugin install precision-search@esyion-skills
+/plugin install china-color-palette@esyion-skills
+```
+
+Or browse interactively with `/plugin` → `Browse and install plugins` → `esyion-skills`.
+
+### skills CLI (any agent)
+
+```bash
+npx skills add esyion/skills
+```
+
+Detects your installed agents (Claude Code, Codex, Cursor, OpenCode, 75+ more) and lets you pick which skill goes where. Add `-g` to install globally.
+
+### Manual
+
+Each directory under [`skills/`](skills/) is self-contained — copy any of them into your agent's skills directory, e.g. `~/.claude/skills/<name>/SKILL.md` for Claude Code or `~/.codex/skills/<name>/SKILL.md` for Codex CLI.
+
+## Layout
+
+```
+esyion/
+├── .claude-plugin/
+│   └── marketplace.json    # plugin definitions (one per skill)
+└── skills/
+    ├── precision-search/
+    └── china-color-palette/
+```
+
+Following the [Agent Skills](https://agentskills.io) convention also used by [anthropics/skills](https://github.com/anthropics/skills): each skill is a self-contained folder with a `SKILL.md` plus optional `references/`, `scripts/`, and `examples/`.
+
+## License
+
+[MIT](LICENSE) © 2026 esyion. Each skill retains the license of its standalone repository (also MIT).
