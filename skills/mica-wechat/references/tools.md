@@ -1,0 +1,52 @@
+# 米卡 MCP 工具参考
+
+端点 `https://mica-api.krmeow.com/mcp`，Streamable HTTP，请求头 `Authorization: Bearer <API key>`。所有工具的 `account` 参数都是公众号名称（米卡控制台登记时起的名字），留空用默认公众号；只能操作自己名下的公众号。
+
+## create_image_upload
+
+签发一次性图片直传地址。图片字节走 HTTP 直传，不进工具参数。
+
+| 参数 | 必填 | 说明 |
+|---|---|---|
+| `purpose` | 是 | `cover` 封面（直传后返回 `media_id`，给 add_draft 的 `thumb_media_id`）；`article_image` 正文图（返回 mmbiz URL，写回正文） |
+| `account` | 否 | 公众号名称，留空默认 |
+
+返回 `upload_url`：10 分钟有效、只能用一次。用 `scripts/upload_image.py <upload_url> <文件>` 或 `curl -F media=@文件 <upload_url>` 直传，响应 JSON 即结果。过期或已用过就重新申请，不要原样重试旧地址。
+
+## add_draft
+
+建单篇图文草稿，进草稿箱，不等于发布。
+
+| 参数 | 必填 | 说明 |
+|---|---|---|
+| `title` | 是 | ≤ 32 字 |
+| `thumb_media_id` | 是 | 封面 media_id，来自 create_image_upload(purpose=cover) 直传结果 |
+| `content_markdown` | 二选一 | Markdown 正文，米卡侧转行内样式 HTML |
+| `content_html` | 二选一 | 微信兼容 HTML（全内联 style），排版段产物 |
+| `author` | 否 | ≤ 16 字 |
+| `digest` | 否 | 摘要 ≤ 120 字，不填微信截正文前 54 字 |
+| `content_source_url` | 否 | 「阅读原文」链接 ≤ 1KB |
+| `need_open_comment` | 否 | 是否打开留言 |
+| `only_fans_can_comment` | 否 | 仅粉丝可留言（需同时打开留言） |
+| `idempotency_key` | 否 | 幂等键：同公众号 10 分钟内同键只建一篇、返回同一篇；不传按标题正文自动去重 |
+| `account` | 否 | 公众号名称，留空默认 |
+
+正文 < 2 万字符且 < 1MB。正文图片必须是 mmbiz URL，外链图片会被微信过滤。返回草稿 `media_id`，记下来给用户确认和后续发布用。
+
+## submit_publish
+
+把草稿提交发布。参数：`media_id`（草稿）、`account`（可选）。
+
+仅企业主体认证号可用；个人/未认证号会被微信拒绝，只能停在草稿、去后台手动群发。调用前必须有用户对定稿的明确确认。返回发布任务标识，用 get_publish_status 回查。
+
+## get_publish_status
+
+查发布状态。参数：发布任务标识（submit_publish 返回）、`account`（可选）。发布是异步的，状态可能先是处理中；隔一会儿再查，拿到文章链接报告给用户。不要因为处理中就重复 submit_publish。
+
+## upload_material / get_material
+
+语音、视频等永久素材的上传与查询，图文发布流程一般用不到。图片不要走这里，走 create_image_upload 直传。
+
+## 报错长什么样
+
+报错是给人看的中文提示，不带错误码，可能带 `request_id`。按提示文案判断类别（校验/权限/网络），处理方式见 SKILL.md 失败分类表。常见文案与排查见 [troubleshooting.md](troubleshooting.md)。

@@ -8,6 +8,7 @@ English: [README.md](README.md).
 |---|---|---|
 | [precision-search](skills/precision-search/) | 语法锚点精确搜索：用结构锚点（`fn\(`、`"key":`、`<Comp`、`^ERROR`）替代裸词 grep，一次命中——代码、文档、日志、配置通用 | [esyion/precision-search](https://github.com/esyion/precision-search) |
 | [china-color-palette](skills/china-color-palette/) | 中国传统色彩配色专家：526 色真实色库驱动的配色方案（HEX/RGB/CMYK/五行/对比度），可生成 CSS/Tailwind/SVG 色卡 | [esyion/china-color-palette](https://github.com/esyion/china-color-palette) |
+| [mica-wechat](skills/mica-wechat/) | 用米卡（Mica）把文章发进微信公众号：接入、写作、排版、传图、建草稿、确认后发布一条流水线，附预检脚本与排查手册 | [mica.krmeow.com](https://mica.krmeow.com) |
 
 各 skill 的完整文档、评测与示例都在其独立仓库；本 market 仓库只负责可安装的 skill 打包分发。
 
@@ -24,6 +25,7 @@ English: [README.md](README.md).
 ```bash
 /plugin install precision-search@esyion-skills
 /plugin install china-color-palette@esyion-skills
+/plugin install mica-wechat@esyion-skills
 ```
 
 也可以交互式浏览：`/plugin` → `Browse and install plugins` → `esyion-skills`。
@@ -48,7 +50,8 @@ esyion/
 │   └── marketplace.json    # 插件定义（每个 skill 一个）
 └── skills/
     ├── precision-search/
-    └── china-color-palette/
+    ├── china-color-palette/
+    └── mica-wechat/
 ```
 
 遵循 [anthropics/skills](https://github.com/anthropics/skills) 同款的 [Agent Skills](https://agentskills.io) 规范：每个 skill 是自包含目录（`SKILL.md` + 可选 `references/`、`scripts/`、`examples/`）。

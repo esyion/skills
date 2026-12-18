@@ -25,6 +25,15 @@
       "skills": [
         "./skills/china-color-palette"
       ]
+    },
+    {
+      "name": "mica-wechat",
+      "description": "用米卡（Mica）把文章发进微信公众号：接入、写作、排版、传图、建草稿、确认后发布并回查状态一条流水线，附原稿/HTML 预检脚本与排查手册。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/mica-wechat"
+      ]
     }
   ]
 }
