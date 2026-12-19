@@ -33,6 +33,22 @@
 
 正文 < 2 万字符且 < 1MB。正文图片必须是 mmbiz URL，外链图片会被微信过滤。返回草稿 `media_id`，记下来给用户确认和后续发布用。
 
+## update_draft
+
+原地覆盖修改一篇已有草稿，改稿用这个，不要新建。参数同 add_draft 外加 `media_id`（必填）和 `index`（多图文第几篇，第一篇 0，单篇不传）。全量覆盖：没传的可选字段会被清空，最终版要完整重发。
+
+## delete_draft
+
+删除一篇草稿，参数 `media_id`。不可撤销，调用前和用户确认删的是哪一篇；拿不准先 list_drafts 核对。
+
+## list_drafts
+
+列草稿箱：`offset`（默认 0）、`count`（默认 20，最多 20）、`include_content`（默认不返回正文）。返回 `total_count` 与 `item` 数组（media_id、标题、更新时间等）。
+
+## get_draft
+
+按 `media_id` 取草稿完整内容（news_item 数组）。改稿前回查、建完自校验用这个。
+
 ## submit_publish
 
 把草稿提交发布。参数：`media_id`（草稿）、`account`（可选）。

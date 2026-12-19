@@ -23,7 +23,7 @@
 
 - **标题/摘要/作者超长**：标题 ≤ 32 字、摘要 ≤ 120 字、作者 ≤ 16 字。先跑 `scripts/check_draft.py` 预检再调 add_draft。
 - **正文超限**：< 2 万字符且 < 1MB。超长拆系列，不要硬塞；HTML 模式先跑 `scripts/check_html.py`。
-- **建了两篇一样的草稿**：没带 idempotency_key 且两次内容有细微差别，去重没命中。以后固定带幂等键（如 slug 加日期）；多余草稿让用户在后台删，报告两个 media_id 以便辨认。
+- **建了两篇一样的草稿**：没带 idempotency_key 且两次内容有细微差别，去重没命中。以后固定带幂等键（如 slug 加日期）；多余的那篇用 list_drafts 核对 media_id 后 delete_draft 删掉（先和用户确认）。改稿一律 update_draft 原地覆盖，不要新建。
 - **连接断开不知道建没建**：带同一个 idempotency_key 重试，10 分钟内只建一篇。
 
 ## 发布

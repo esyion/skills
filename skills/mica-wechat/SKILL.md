@@ -29,7 +29,7 @@ metadata:
    claude mcp add --transport http mica https://mica-api.krmeow.com/mcp --header "Authorization: Bearer <API key>"
    ```
 
-API key 只进客户端自己的安全配置，绝不让用户把 key 发到对话里。接入后应能看到六个工具：`add_draft`、`create_image_upload`、`submit_publish`、`get_publish_status`、`upload_material`、`get_material`。
+API key 只进客户端自己的安全配置，绝不让用户把 key 发到对话里。接入后应能看到十个工具：`add_draft`、`update_draft`、`delete_draft`、`list_drafts`、`get_draft`、`create_image_upload`、`submit_publish`、`get_publish_status`、`upload_material`、`get_material`。
 
 ## 偏好配置
 
@@ -125,7 +125,7 @@ references:
 - **正文图 URL 必须 mmbiz**：外链图片会被微信过滤，本地图、生成图、网络图都要先直传换 URL 再组装正文。
 - **幂等重试**：`add_draft` 带自定的 `idempotency_key`（如文章 slug 加日期）。同一公众号 10 分钟内同键重复调用只建一篇、返回同一篇；连接断开、结果不确定时同键直接重试。没传键时米卡也会按标题和正文自动去重。
 - **外链转引用**：正文普通外链不可点，改成正文保留文字、文末列「参考链接」编号清单；「阅读原文」用 `content_source_url` 单独给。
-- **草稿不是发布**：没有用户对定稿的明确确认，不调用 `submit_publish`。确认后正文、标题、封面任何改动都要重新确认，改动意味着新建草稿（旧草稿留后台由用户处理，告知 media_id 以便辨认）。
+- **草稿不是发布**：没有用户对定稿的明确确认，不调用 `submit_publish`。确认后正文、标题、封面任何改动都要重新确认；改稿用 `update_draft` 原地覆盖同一篇（全量覆盖，完整重发最终版），不要新建一篇冒充修改。
 - `submit_publish` 仅企业主体认证号可用；个人/未认证号会被拒绝，遇到不要重试，报告「已停在草稿，请在后台手动群发」。
 
 失败分类与重试：米卡的报错是给人看的中文提示，不带错误码；按提示文案分类，不要假设能看到微信 errcode。报错带 `request_id` 时报告附上，方便排查。
@@ -137,7 +137,7 @@ references:
 | 网络/连接错误 | 连接中途断开、超时 | 有限重试（≤ 3 次，间隔递增） |
 | 结果不确定 | add_draft 请求发出后连接断开 | 带同一个 idempotency_key 直接重试，去重保证只建一篇 |
 
-工具参数细节见 [references/tools.md](references/tools.md)，常见报错排查见 [references/troubleshooting.md](references/troubleshooting.md)。工具速览：传封面/正文图用 `create_image_upload` + 直传；建草稿 `add_draft`；发布 `submit_publish`（确认后）；查结果 `get_publish_status`；语音/视频等永久素材 `upload_material` / `get_material`（图文流程一般不用）。
+工具参数细节见 [references/tools.md](references/tools.md)，常见报错排查见 [references/troubleshooting.md](references/troubleshooting.md)。工具速览：传封面/正文图用 `create_image_upload` + 直传；建草稿 `add_draft`、改稿 `update_draft`、删草稿 `delete_draft`（不可撤销，先确认）、查草稿箱 `list_drafts`、回查全文 `get_draft`；发布 `submit_publish`（确认后）；查结果 `get_publish_status`；语音/视频等永久素材 `upload_material` / `get_material`（图文流程一般不用）。
 
 完成报告至少包含：账号、标题、草稿 media_id、是否已发布、发布状态与文章链接（若有）、用了哪些默认值、失败与重试情况。没发布就明说停在哪一步、等什么确认。
 
