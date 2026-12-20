@@ -58,4 +58,4 @@ esyion/
 
 ## 许可
 
-[MIT](LICENSE) © 2026 esyion。各 skill 沿用其独立仓库的许可（均为 MIT）。
+[MITNC-1.0](LICENSE) © 2026 esyion。各 skill 沿用其独立仓库的许可。
