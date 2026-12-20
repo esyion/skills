@@ -58,4 +58,4 @@ Following the [Agent Skills](https://agentskills.io) convention also used by [an
 
 ## License
 
-[MITNC-1.0](LICENSE) © 2026 esyion. Each skill retains the license of its standalone repository.
+[MIT](LICENSE) © 2026 esyion. Each skill retains the license of its standalone repository (also MIT).
