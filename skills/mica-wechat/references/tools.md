@@ -49,6 +49,10 @@
 
 按 `media_id` 取草稿完整内容（news_item 数组）。改稿前回查、建完自校验用这个。
 
+## list_themes
+
+列出 Markdown 排版主题（id、名称、适合调性、预览链接 https://mica.krmeow.com/themes ）。add_draft/update_draft 传 `theme` 选用：default 简约（默认）、ocean 深蓝（科技/产品）、warm 暖橙（生活/故事）、forest 墨绿（人文/长文）、mono 黑白（观点/极简）。只对 content_markdown 生效；也可写在 Markdown 头部 frontmatter 的 theme 字段里。
+
 ## submit_publish
 
 把草稿提交发布。参数：`media_id`（草稿）、`account`（可选）。
