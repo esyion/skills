@@ -6,7 +6,7 @@ A marketplace repository of [Claude Code](https://code.claude.com) skills — on
 |---|---|---|
 | [precision-search](skills/precision-search/) | Syntax-anchored search: replace bare-word grep with structural anchors (`fn\(`, `"key":`, `<Comp`, `^ERROR`) for one-hit, low-noise results — code, docs, logs, config | [esyion/precision-search](https://github.com/esyion/precision-search) |
 | [china-color-palette](skills/china-color-palette/) | 中国传统色彩配色专家：526 色真实色库驱动的配色方案（HEX/RGB/CMYK/五行/对比度），可生成 CSS/Tailwind/SVG 色卡 | [esyion/china-color-palette](https://github.com/esyion/china-color-palette) |
-| [mica-wechat](skills/mica-wechat/) | Publish to WeChat Official Accounts via [米卡 Mica](https://mica.krmeow.com) MCP — onboarding, writing, layout, image upload, drafts, confirmed publishing, status checks, plus draft/HTML checkers | [mica.krmeow.com](https://mica.krmeow.com) |
+| [mica-gzh](skills/mica-gzh/) | Publish to WeChat Official Accounts via [米卡 Mica](https://mica.krmeow.com) MCP — onboarding, writing, layout, image upload, drafts, confirmed publishing, status checks, plus draft/HTML checkers | [mica.krmeow.com](https://mica.krmeow.com) |
 
 Each skill's full documentation, evals, and examples live in its standalone repo; this marketplace ships the installable skill bundles.
 
@@ -25,7 +25,7 @@ Then install individually:
 ```bash
 /plugin install precision-search@esyion-skills
 /plugin install china-color-palette@esyion-skills
-/plugin install mica-wechat@esyion-skills
+/plugin install mica-gzh@esyion-skills
 ```
 
 Or browse interactively with `/plugin` → `Browse and install plugins` → `esyion-skills`.
@@ -51,7 +51,7 @@ esyion/
 └── skills/
     ├── precision-search/
     ├── china-color-palette/
-    └── mica-wechat/
+    └── mica-gzh/
 ```
 
 Following the [Agent Skills](https://agentskills.io) convention also used by [anthropics/skills](https://github.com/anthropics/skills): each skill is a self-contained folder with a `SKILL.md` plus optional `references/`, `scripts/`, and `examples/`.

@@ -1,5 +1,5 @@
 ---
-name: mica-wechat
+name: mica-gzh
 description: 用米卡（Mica）把文章发进微信公众号的完整流程：接入、写作、排版、传图、建草稿、用户确认后发布并回查状态。用户说「发公众号」「推草稿」「发布到微信公众号」，或要求写公众号文章、起标题、排版公众号 HTML 时使用。
 compatibility: 需要能连接 Streamable HTTP MCP 服务的 AI 客户端和网络访问；预检与直传脚本需要 Python 3（仅标准库）。
 metadata:
@@ -141,7 +141,7 @@ references:
 | 网络/连接错误 | 连接中途断开、超时 | 有限重试（≤ 3 次，间隔递增） |
 | 结果不确定 | add_draft 请求发出后连接断开 | 带同一个 idempotency_key 直接重试，去重保证只建一篇 |
 
-工具参数细节见 [references/tools.md](references/tools.md)，常见报错排查见 [references/troubleshooting.md](references/troubleshooting.md)。工具速览：传封面/正文图用 `create_image_upload` + 直传；建草稿 `add_draft`、改稿 `update_draft`、删草稿 `delete_draft`（不可撤销，先确认）、查草稿箱 `list_drafts`、回查全文 `get_draft`；Markdown 排版主题用 `list_themes` 查看、建/改草稿时传 `theme` 选用（default 简约/ocean 深蓝/warm 暖橙/forest 墨绿/mono 黑白，只对 Markdown 生效），也可把 title/author/digest/theme 写进 Markdown 头部 frontmatter；发布 `submit_publish`（确认后）；查结果 `get_publish_status`；语音/视频等永久素材 `upload_material` / `get_material`（图文流程一般不用）。
+工具参数细节见 [references/tools.md](references/tools.md)，常见报错排查见 [references/troubleshooting.md](references/troubleshooting.md)。工具速览：传封面/正文图用 `create_image_upload` + 直传；建草稿 `add_draft`、改稿 `update_draft`、删草稿 `delete_draft`（不可撤销，先确认）、查草稿箱 `list_drafts`、回查全文 `get_draft`；Markdown 排版主题用 `list_themes` 查看、建/改草稿时传 `theme` 选用（default 简约/ocean 深蓝/warm 暖橙/forest 墨绿/mono 黑白，只对 Markdown 生效），也可把 title/author/digest/theme 写进 Markdown 头部 frontmatter；发布 `submit_publish`（确认后）；查结果 `get_publish_status`；语音/视频永久素材用 `upload_material` 签发一次性预签名直传地址（`curl -F media=@文件`，不再接受 base64）/ `get_material` 查询（图文流程一般不用）。
 
 完成报告至少包含：账号、标题、草稿 media_id、是否已发布、发布状态与文章链接（若有）、用了哪些默认值、失败与重试情况。没发布就明说停在哪一步、等什么确认。
 

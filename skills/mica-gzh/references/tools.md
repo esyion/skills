@@ -65,7 +65,10 @@
 
 ## upload_material / get_material
 
-语音、视频等永久素材的上传与查询，图文发布流程一般用不到。图片不要走这里，走 create_image_upload 直传。
+语音（`voice`，≤ 2MB，`mp3/wma/wav/amr`）、视频（`video`，≤ 10MB，`mp4`）等永久素材的上传与查询，图文发布流程一般用不到。图片不要走这里，走 `create_image_upload` 直传。
+
+- `upload_material`：**已改为一次性预签名直传（不再接受 base64）**。参数：`type`（`voice` / `video`）、`account`（可选）、`title` 和 `introduction`（`video` 必填）。返回 `upload_url`（10 分钟有效、只能用一次），再用 `curl -s -X POST <upload_url> -F media=@<本地文件路径>` 直传，响应 JSON 里含 `media_id`。
+- `get_material`：按永久素材 `media_id` 读取素材信息或内容。
 
 ## 报错长什么样
 
