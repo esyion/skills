@@ -63,6 +63,14 @@
 
 查发布状态。参数：发布任务标识（submit_publish 返回）、`account`（可选）。发布是异步的，状态可能先是处理中；隔一会儿再查，拿到文章链接报告给用户。不要因为处理中就重复 submit_publish。
 
+## generate_image
+
+AI 生成配图并自动上传到公众号。配图优先级：用户自己的图片第一，用户本地生图工具生成的图第二（都走 `create_image_upload` 直传），都没有时才用本工具生成。
+
+参数：`prompt`（必填，写清主体、场景、风格、色调；不要要求图里出现大段文字）、`purpose`（`article_image` 正文配图，返回 mmbiz URL 写进正文；`cover` 封面图，返回 media_id 做 `thumb_media_id`；留空按正文配图）、`size`（`landscape` 横图 / `square` 方图 / `portrait` 竖图；留空封面横图、正文方图）、`reference_media_id`（可选参考图的永久素材 media_id，先用 `create_image_upload` purpose=cover 直传获得）、`account`（可选）。
+
+每生成一张消耗 1 张 AI 配图：订阅每月送的额度先用，用完扣购买的生图包；生成失败不扣。结果不满意要重生时先改提示词，不要原样重试浪费张数。返回里带剩余额度，告诉用户还剩几张。生成需要几十秒，耐心等，不要重复调用。额度用完会友好报错，引导用户去控制台买生图包或升级订阅。
+
 ## upload_material / get_material
 
 语音（`voice`，≤ 2MB，`mp3/wma/wav/amr`）、视频（`video`，≤ 10MB，`mp4`）等永久素材的上传与查询，图文发布流程一般用不到。图片不要走这里，走 `create_image_upload` 直传。
