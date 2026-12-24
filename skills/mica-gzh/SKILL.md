@@ -29,7 +29,7 @@ metadata:
    claude mcp add --transport http mica https://mica-api.krmeow.com/mcp --header "Authorization: Bearer <API key>"
    ```
 
-API key 只进客户端自己的安全配置，绝不让用户把 key 发到对话里。接入后应能看到十二个工具：`add_draft`、`update_draft`、`delete_draft`、`list_drafts`、`get_draft`、`list_themes`、`create_image_upload`、`generate_image`、`submit_publish`、`get_publish_status`、`upload_material`、`get_material`。
+API key 只进客户端自己的安全配置，绝不让用户把 key 发到对话里。接入后应能看到十三个工具：`add_draft`、`update_draft`、`delete_draft`、`list_drafts`、`get_draft`、`list_themes`、`create_image_upload`、`generate_image`、`get_image_generation`、`submit_publish`、`get_publish_status`、`upload_material`、`get_material`。
 
 ## 偏好配置
 
@@ -125,7 +125,7 @@ references:
 细节：
 
 - **封面必填**：`thumb_media_id` 没有默认值。没有封面先生成或向用户要，不要拿正文图凑数。
-- **没图时用米卡生图**：`generate_image` 生成并自动上传，正文配图返回 mmbiz URL、封面返回 media_id。每生成一张消耗 1 张 AI 配图（订阅每月送的先用，用完扣生图包），生成失败不扣；不满意重生前先改提示词，不要原样重试。生成要几十秒，不要重复调用。用户有自己的图时不要生图，先直传用户的图。
+- **没图时用米卡生图**：`generate_image` 是异步提交，立即返回 `generation_id`，生成在后台跑几十秒；用 `get_image_generation` 约每 10 秒轮询，`status=succeeded` 后正文配图拿 mmbiz URL、封面拿 media_id，`status=failed` 不扣张数可改提示词重试。每生成一张消耗 1 张 AI 配图（订阅每月送的先用，用完扣生图包）；不满意重生前先改提示词，不要原样重试。等太久或调用超时先查 `get_image_generation`，不要重复提交同一张图。用户有自己的图时不要生图，先直传用户的图。
 - **图片一律直传**：`create_image_upload` 拿 `upload_url` 后用 `python3 scripts/upload_image.py <upload_url> <文件>`（或 `curl -F media=@文件`）直传，响应 JSON 即结果。不要把图片转 base64 塞进工具参数。地址 10 分钟有效、只能用一次，过期重新申请。
 - **正文图 URL 必须 mmbiz**：外链图片会被微信过滤，本地图、生成图、网络图都要先直传换 URL 再组装正文。
 - **幂等重试**：`add_draft` 带自定的 `idempotency_key`（如文章 slug 加日期）。同一公众号 10 分钟内同键重复调用只建一篇、返回同一篇；连接断开、结果不确定时同键直接重试。没传键时米卡也会按标题和正文自动去重。
@@ -139,9 +139,9 @@ references:
 |---|---|---|
 | 校验错误 | 标题超 32 字、缺封面、正文超限 | 改完再发，不原样重试 |
 | 权限错误 | 未认证号 submit_publish、账号不存在 | 不重试，报告并给替代路径（停草稿/换账号） |
-| 网络/连接错误 | 连接中途断开、超时 | 有限重试（≤ 3 次，间隔递增） |
+| 网络/连接错误 | 连接中途断开、超时 | 有限重试（≤ 3 次，间隔递增）；生图调用超时先用 generation_id 查 `get_image_generation`，不要直接重新提交 |
 | 结果不确定 | add_draft 请求发出后连接断开 | 带同一个 idempotency_key 直接重试，去重保证只建一篇 |
 
-工具参数细节见 [references/tools.md](references/tools.md)，常见报错排查见 [references/troubleshooting.md](references/troubleshooting.md)。工具速览：传封面/正文图用 `create_image_upload` + 直传，没图时用 `generate_image` 生成（每张扣 1 张 AI 配图）；建草稿 `add_draft`、改稿 `update_draft`、删草稿 `delete_draft`（不可撤销，先确认）、查草稿箱 `list_drafts`、回查全文 `get_draft`；Markdown 排版主题用 `list_themes` 查看、建/改草稿时传 `theme` 选用（default 简约/ocean 深蓝/warm 暖橙/forest 墨绿/mono 黑白，只对 Markdown 生效），也可把 title/author/digest/theme 写进 Markdown 头部 frontmatter；发布 `submit_publish`（确认后）；查结果 `get_publish_status`；语音/视频永久素材用 `upload_material` 签发一次性预签名直传地址（`curl -F media=@文件`，不再接受 base64）/ `get_material` 查询（图文流程一般不用）。
+工具参数细节见 [references/tools.md](references/tools.md)，常见报错排查见 [references/troubleshooting.md](references/troubleshooting.md)。工具速览：传封面/正文图用 `create_image_upload` + 直传，没图时用 `generate_image` 异步提交生成（每张扣 1 张 AI 配图）再用 `get_image_generation` 轮询取结果；建草稿 `add_draft`、改稿 `update_draft`、删草稿 `delete_draft`（不可撤销，先确认）、查草稿箱 `list_drafts`、回查全文 `get_draft`；Markdown 排版主题用 `list_themes` 查看、建/改草稿时传 `theme` 选用（default 简约/ocean 深蓝/warm 暖橙/forest 墨绿/mono 黑白，只对 Markdown 生效），也可把 title/author/digest/theme 写进 Markdown 头部 frontmatter；发布 `submit_publish`（确认后）；查结果 `get_publish_status`；语音/视频永久素材用 `upload_material` 签发一次性预签名直传地址（`curl -F media=@文件`，不再接受 base64）/ `get_material` 查询（图文流程一般不用）。
 
 完成报告至少包含：账号、标题、草稿 media_id、是否已发布、发布状态与文章链接（若有）、用了哪些默认值、失败与重试情况。没发布就明说停在哪一步、等什么确认。
