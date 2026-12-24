@@ -145,7 +145,3 @@ references:
 工具参数细节见 [references/tools.md](references/tools.md)，常见报错排查见 [references/troubleshooting.md](references/troubleshooting.md)。工具速览：传封面/正文图用 `create_image_upload` + 直传，没图时用 `generate_image` 生成（每张扣 1 张 AI 配图）；建草稿 `add_draft`、改稿 `update_draft`、删草稿 `delete_draft`（不可撤销，先确认）、查草稿箱 `list_drafts`、回查全文 `get_draft`；Markdown 排版主题用 `list_themes` 查看、建/改草稿时传 `theme` 选用（default 简约/ocean 深蓝/warm 暖橙/forest 墨绿/mono 黑白，只对 Markdown 生效），也可把 title/author/digest/theme 写进 Markdown 头部 frontmatter；发布 `submit_publish`（确认后）；查结果 `get_publish_status`；语音/视频永久素材用 `upload_material` 签发一次性预签名直传地址（`curl -F media=@文件`，不再接受 base64）/ `get_material` 查询（图文流程一般不用）。
 
 完成报告至少包含：账号、标题、草稿 media_id、是否已发布、发布状态与文章链接（若有）、用了哪些默认值、失败与重试情况。没发布就明说停在哪一步、等什么确认。
-
----
-
-> 本 skill 的结构与纪律参考开源 skill baoyu-post-to-wechat（偏好配置、分步发布）与 dbs-wechat-html（风格先选、内联 style 纪律），只借思路，不复制原文与代码；其 AppSecret 本地保存、IP 白名单、Chrome 通道、手动复制粘贴等做法不采用——米卡已用固定 IP 中继解决，凭据只在米卡控制台与调用方自己的安全存储里。
