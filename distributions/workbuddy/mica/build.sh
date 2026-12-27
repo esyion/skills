@@ -16,7 +16,6 @@ mkdir -p "${PKG_DIR}/skills/mica-gzh" "${DIST_DIR}"
 
 cp "${SCRIPT_DIR}/connector-meta.json" "${PKG_DIR}/"
 cp "${SCRIPT_DIR}/mcp.json" "${PKG_DIR}/"
-cp "${SCRIPT_DIR}/token-schema.json" "${PKG_DIR}/"
 cp "${SCRIPT_DIR}/icon.svg" "${PKG_DIR}/"
 cp -R "${SKILL_SRC}/." "${PKG_DIR}/skills/mica-gzh/"
 

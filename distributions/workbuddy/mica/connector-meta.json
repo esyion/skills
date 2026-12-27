@@ -7,9 +7,18 @@
   "description_en": "Manage WeChat Official Accounts via MCP: image upload, AI image generation, themed layout, draft management, publishing, and status tracking.",
   "source": "mica",
   "type": "mcp",
-  "auth_mode": "token",
+  "auth_mode": "server-side",
   "version": "1.0.0",
   "minWorkbuddyVersion": "4.24.0",
+  "server_auth": {
+    "auth_type": "mcp_oauth",
+    "data": {
+      "mcp_oauth": {
+        "server_url": "https://mica-api.krmeow.com/mcp",
+        "scopes": "mcp"
+      }
+    }
+  },
   "examples_zh": [
     "把这篇 Markdown 文章用深蓝主题排版，存进公众号草稿箱",
     "先帮我生成一张横版封面图，再把正文里的图片上传并创建草稿",
