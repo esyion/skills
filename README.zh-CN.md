@@ -9,7 +9,7 @@ English: [README.md](README.md).
 | [precision-search](skills/precision-search/) | 语法锚点精确搜索：用结构锚点（`fn\(`、`"key":`、`<Comp`、`^ERROR`）替代裸词 grep，一次命中——代码、文档、日志、配置通用 | [esyion/precision-search](https://github.com/esyion/precision-search) |
 | [china-color-palette](skills/china-color-palette/) | 中国传统色彩配色专家：526 色真实色库驱动的配色方案（HEX/RGB/CMYK/五行/对比度），可生成 CSS/Tailwind/SVG 色卡 | [esyion/china-color-palette](https://github.com/esyion/china-color-palette) |
 
-> 说明：`mica-gzh`（米卡微信公众号助手）已迁移至公司官方开源仓库：**[krmeow/mica-skill](https://github.com/krmeow/mica-skill)**。
+> 说明：`mica-gzh`（米卡微信公众号助手）已迁移至公司官方开源仓库：**[krmeow/mica](https://github.com/krmeow/mica)**。
 
 各 skill 的完整文档、评测与示例都在其独立仓库；本 market 仓库只负责可安装的 skill 打包分发。
 

@@ -7,7 +7,7 @@ A marketplace repository of [Claude Code](https://code.claude.com) skills — on
 | [precision-search](skills/precision-search/) | Syntax-anchored search: replace bare-word grep with structural anchors (`fn\(`, `"key":`, `<Comp`, `^ERROR`) for one-hit, low-noise results — code, docs, logs, config | [esyion/precision-search](https://github.com/esyion/precision-search) |
 | [china-color-palette](skills/china-color-palette/) | 中国传统色彩配色专家：526 色真实色库驱动的配色方案（HEX/RGB/CMYK/五行/对比度），可生成 CSS/Tailwind/SVG 色卡 | [esyion/china-color-palette](https://github.com/esyion/china-color-palette) |
 
-> Note: `mica-gzh` (米卡微信公众号助手) has been moved to its official organization repository: **[krmeow/mica-skill](https://github.com/krmeow/mica-skill)**.
+> Note: `mica-gzh` (米卡微信公众号助手) has been moved to its official organization repository: **[krmeow/mica](https://github.com/krmeow/mica)**.
 
 Each skill's full documentation, evals, and examples live in its standalone repo; this marketplace ships the installable skill bundles.
 
