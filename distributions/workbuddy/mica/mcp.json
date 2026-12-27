@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "mica": {
-      "type": "streamableHttp",
-      "url": "https://mica-api.krmeow.com/mcp",
-      "timeout": 30000
-    }
-  }
-}
