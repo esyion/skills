@@ -1,0 +1,78 @@
+name: Build Codex Mica Plugin
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "skills/mica-gzh/**"
+      - "distributions/codex/mica/**"
+      - ".github/workflows/codex-mica.yml"
+      - "LICENSE"
+  push:
+    branches: [main]
+    tags: ["codex-mica-v*"]
+    paths:
+      - "skills/mica-gzh/**"
+      - "distributions/codex/mica/**"
+      - ".github/workflows/codex-mica.yml"
+      - "LICENSE"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Build plugin and local marketplace
+        run: uv run distributions/codex/mica/build.py
+      - name: Install with Codex and check MCP and skill
+        env:
+          CODEX_HOME: ${{ runner.temp }}/mica-codex
+        run: |
+          mkdir -p "$CODEX_HOME"
+          codex_cli() { npx --yes @openai/codex@0.180.0 "$@"; }
+          codex_cli plugin marketplace add "$PWD/dist/codex"
+          codex_cli plugin add mica@esyion-skills --json > "$RUNNER_TEMP/install.json"
+          installed="$(jq -er .installedPath "$RUNNER_TEMP/install.json")"
+          test -s "$installed/skills/mica-gzh/SKILL.md"
+          codex_cli mcp list --json | jq -e 'any(.[]; .name == "mica" and .enabled
+            and .transport.type == "streamable_http"
+            and .transport.url == "https://mica-api.krmeow.com/mcp")'
+          uv run "$installed/skills/mica-gzh/scripts/check_draft.py" "$installed/skills/mica-gzh/assets/article-template.md"
+          echo '<p style="color:#121212">正文</p>' > "$RUNNER_TEMP/article.html"
+          uv run "$installed/skills/mica-gzh/scripts/check_html.py" "$RUNNER_TEMP/article.html"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mica-codex-plugin
+          path: dist/mica-codex-plugin-v*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/codex-mica-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: mica-codex-plugin
+      - name: Publish matching plugin version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          package="mica-codex-plugin-${TAG#codex-mica-}.zip"
+          test -f "$package" || { echo "::error::Tag must match plugin.json version"; exit 1; }
+          gh release create "$TAG" "$package" --verify-tag --generate-notes --title "Mica for Codex $TAG"
