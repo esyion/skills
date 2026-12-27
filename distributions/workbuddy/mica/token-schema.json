@@ -1,0 +1,19 @@
+{
+  "title": "米卡 API Key 配置",
+  "title_en": "Mica API Key Configuration",
+  "description": "填入您在米卡控制台创建的 API Key 以连接微信公众号 MCP 服务。凭证仅存储在本机 ~/.workbuddy 目录下。",
+  "description_en": "Enter your API Key created in the Mica console to connect the WeChat Official Account MCP service. Credentials are stored locally under ~/.workbuddy.",
+  "docUrl": "https://mica.krmeow.com/docs/quickstart",
+  "docLabel": "如何获取米卡 API Key？",
+  "fields": [
+    {
+      "key": "MICA_API_KEY",
+      "label": "API Key",
+      "label_en": "API Key",
+      "type": "password",
+      "required": true,
+      "placeholder": "wxgk_ 开头的密钥（在米卡控制台 → API Key 管理 中创建）",
+      "description": "创建时默认包含 mcp 权限，完整密钥仅在创建时显示一次。"
+    }
+  ]
+}

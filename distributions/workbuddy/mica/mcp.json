@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mica": {
+      "type": "streamableHttp",
+      "url": "https://mica-api.krmeow.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MICA_API_KEY}"
+      },
+      "timeout": 30000
+    }
+  }
+}
