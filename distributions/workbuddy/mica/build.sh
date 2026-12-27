@@ -23,7 +23,7 @@ cp -R "${SKILL_SRC}/." "${PKG_DIR}/skills/mica-gzh/"
 find "${PKG_DIR}" \( -name ".DS_Store" -o -name "__pycache__" -o -name "*.pyc" \) -exec rm -rf {} +
 
 OUT_ZIP="${DIST_DIR}/mica-workbuddy-connector-v${VERSION}.zip"
-rm -f "${OUT_ZIP}"
+rm -f "${DIST_DIR}"/mica-workbuddy-connector-v*.zip
 
 (
   cd "${STAGE_DIR}"
