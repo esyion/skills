@@ -1,0 +1,71 @@
+name: webmaster-indexnow
+on:
+  push:
+    paths: &paths
+      - 'skills/webmaster-indexnow/**'
+      - 'tests/webmaster-indexnow/**'
+      - '.claude-plugin/marketplace.json'
+      - '.github/workflows/webmaster-indexnow.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          enable-cache: false
+      - run: uvx --from skills-ref==0.1.1 agentskills validate skills/webmaster-indexnow
+      - run: npx --yes @anthropic-ai/claude-code@2.1.353 plugin validate --strict .
+      - run: npx --yes @anthropic-ai/claude-code@2.1.353 plugin validate --strict skills
+      - name: Check installed skill contents
+        run: |
+          cd "$(mktemp -d)"
+          npx --yes skills@1.12.2 add "$GITHUB_WORKSPACE" --skill webmaster-indexnow --agent codex --yes
+          diff -qr "$GITHUB_WORKSPACE/skills/webmaster-indexnow" .agents/skills/webmaster-indexnow
+          node .agents/skills/webmaster-indexnow/scripts/indexnow-push.mjs --help
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        node: [18.20.8, 22, 24]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts --prefix skills/webmaster-indexnow/scripts
+      - run: node --test tests/webmaster-indexnow/cli.test.mjs
+      - if: matrix.node != '18.20.8'
+        run: node --test tests/webmaster-indexnow/template.test.mjs
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        next: ['15.5.31', '16.5.3']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: bash tests/webmaster-indexnow/build-next.sh "${{ matrix.next }}"
