@@ -60,18 +60,6 @@ esyion/
 
 遵循 [anthropics/skills](https://github.com/anthropics/skills) 同款的 [Agent Skills](https://agentskills.io) 规范：每个 skill 是自包含目录（`SKILL.md` + 可选 `references/`、`scripts/`、`examples/`）。
 
-## 测试 webmaster-indexnow
-
-使用 Node.js 22.15+ 或 24、npm 和 uv。测试会模拟 IndexNow 请求，构建检查会在临时目录中安装依赖。
-
-```bash
-uvx --from skills-ref==0.1.1 agentskills validate skills/webmaster-indexnow
-npm ci --ignore-scripts --prefix skills/webmaster-indexnow/scripts
-node --test tests/webmaster-indexnow/*.test.mjs
-bash tests/webmaster-indexnow/build-next.sh 15.5.31
-bash tests/webmaster-indexnow/build-next.sh 16.5.3
-```
-
 ## 许可
 
 [MIT](LICENSE) © 2026 esyion。各 skill 沿用其独立仓库的许可（均为 MIT）。

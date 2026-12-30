@@ -104,7 +104,6 @@ Use [the CLI](./scripts/indexnow-push.mjs) from the installed skill's
 `NEXT_PUBLIC_SITE_URL` and `INDEXNOW_KEY` for this shell or pass `--site`
 and `--key`. Verify the intended site and the public URLs first.
 Previews perform live GETs for the key and selected sitemaps. They never POST.
-For a fully offline check use the repository tests.
 
 ```bash
 node indexnow-push.mjs --url https://example.com/posts/hello --dry-run
