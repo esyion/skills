@@ -60,18 +60,6 @@ esyion/
 
 Following the [Agent Skills](https://agentskills.io) convention also used by [anthropics/skills](https://github.com/anthropics/skills): each skill is a self-contained folder with a `SKILL.md` plus optional `references/`, `scripts/`, and `examples/`.
 
-## Test webmaster-indexnow
-
-Use Node.js 22.15+ or 24, npm and uv. The tests simulate IndexNow. The build checks install dependencies in temporary directories.
-
-```bash
-uvx --from skills-ref==0.1.1 agentskills validate skills/webmaster-indexnow
-npm ci --ignore-scripts --prefix skills/webmaster-indexnow/scripts
-node --test tests/webmaster-indexnow/*.test.mjs
-bash tests/webmaster-indexnow/build-next.sh 15.5.31
-bash tests/webmaster-indexnow/build-next.sh 16.5.3
-```
-
 ## License
 
 [MIT](LICENSE) © 2026 esyion. Each skill retains the license of its standalone repository (also MIT).
