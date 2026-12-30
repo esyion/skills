@@ -10,10 +10,6 @@ A marketplace repository of [Claude Code](https://code.claude.com) skills — on
 
 > Note: `mica-gzh` (米卡微信公众号助手) has been moved to its official organization repository: **[krmeow/mica](https://github.com/krmeow/mica)**.
 
-Skills with a standalone repository have additional documentation and examples there.
-
-The [IndexNow guide](skills/webmaster-indexnow/SKILL.md) covers production configuration and submission. The CLI previews by default. Use `--url` for changed URLs. Only use `--full-site` after a site-wide change. This mode requires `npm ci --ignore-scripts` in the skill's `scripts/` directory. Live submission requires `--submit` and a matching `INDEXNOW_PRODUCTION_ORIGIN`.
-
 **简体中文** 说明见 [README.zh-CN.md](README.zh-CN.md)。
 
 ## Install

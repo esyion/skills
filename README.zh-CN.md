@@ -12,10 +12,6 @@ English: [README.md](README.md).
 
 > 说明：`mica-gzh`（米卡微信公众号助手）已迁移至公司官方开源仓库：**[krmeow/mica](https://github.com/krmeow/mica)**。
 
-有独立仓库的技能可前往对应仓库查看补充文档与示例。
-
-[IndexNow 使用指南](skills/webmaster-indexnow/SKILL.md) 包含生产配置和提交步骤。脚本默认只预演，用 `--url` 指定变更页面。仅在全站内容发生变更时使用 `--full-site`，该模式需要先在技能的 `scripts/` 目录执行 `npm ci --ignore-scripts`。正式提交需要显式指定 `--submit`，并配置与目标站点一致的 `INDEXNOW_PRODUCTION_ORIGIN`。
-
 ## 安装
 
 ### Claude Code plugin marketplace
