@@ -25,6 +25,15 @@
       "skills": [
         "./skills/china-color-palette"
       ]
+    },
+    {
+      "name": "webmaster-indexnow",
+      "description": "Configure canonical hosts and Google, Bing and Yandex verification. Notify IndexNow of public URL changes via Next.js 15.1+ App Router hooks or a preview-first CLI.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/webmaster-indexnow"
+      ]
     }
   ]
 }

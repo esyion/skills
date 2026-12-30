@@ -1,0 +1,11 @@
+{
+  "name": "webmaster-indexnow-cli",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.20.0"
+  },
+  "dependencies": {
+    "saxes": "6.0.0"
+  }
+}
