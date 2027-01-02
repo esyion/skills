@@ -9,6 +9,7 @@ English: [README.md](README.md).
 | [precision-search](skills/precision-search/) | 语法锚点精确搜索：用结构锚点（`fn\(`、`"key":`、`<Comp`、`^ERROR`）替代裸词 grep，一次命中——代码、文档、日志、配置通用 | [esyion/precision-search](https://github.com/esyion/precision-search) |
 | [china-color-palette](skills/china-color-palette/) | 中国传统色彩配色专家：526 色真实色库驱动的配色方案（HEX/RGB/CMYK/五行/对比度），可生成 CSS/Tailwind/SVG 色卡 | [esyion/china-color-palette](https://github.com/esyion/china-color-palette) |
 | [webmaster-indexnow](skills/webmaster-indexnow/) | Next.js 15.1+ App Router 主域名统一、Google / Bing / Yandex 站长验证与 IndexNow 变更通知 | — |
+| [mcp-tool-design](skills/mcp-tool-design/) | 离线指导 AI 设计与审查 MCP 服务，明确工具边界、权限与协议兼容性 | — |
 
 > 说明：`mica-gzh`（米卡微信公众号助手）已迁移至公司官方开源仓库：**[krmeow/mica](https://github.com/krmeow/mica)**。
 
@@ -26,6 +27,7 @@ English: [README.md](README.md).
 /plugin install precision-search@esyion-skills
 /plugin install china-color-palette@esyion-skills
 /plugin install webmaster-indexnow@esyion-skills
+/plugin install mcp-tool-design@esyion-skills
 ```
 
 也可以交互式浏览：`/plugin` → `Browse and install plugins` → `esyion-skills`。
@@ -51,7 +53,8 @@ esyion/
 └── skills/
     ├── precision-search/
     ├── china-color-palette/
-    └── webmaster-indexnow/
+    ├── webmaster-indexnow/
+    └── mcp-tool-design/
 ```
 
 遵循 [anthropics/skills](https://github.com/anthropics/skills) 同款的 [Agent Skills](https://agentskills.io) 规范：每个 skill 是自包含目录（`SKILL.md` + 可选 `references/`、`scripts/`、`examples/`）。

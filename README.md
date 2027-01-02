@@ -7,6 +7,7 @@ A marketplace repository of [Claude Code](https://code.claude.com) skills — on
 | [precision-search](skills/precision-search/) | Syntax-anchored search: replace bare-word grep with structural anchors (`fn\(`, `"key":`, `<Comp`, `^ERROR`) for one-hit, low-noise results — code, docs, logs, config | [esyion/precision-search](https://github.com/esyion/precision-search) |
 | [china-color-palette](skills/china-color-palette/) | 中国传统色彩配色专家：526 色真实色库驱动的配色方案（HEX/RGB/CMYK/五行/对比度），可生成 CSS/Tailwind/SVG 色卡 | [esyion/china-color-palette](https://github.com/esyion/china-color-palette) |
 | [webmaster-indexnow](skills/webmaster-indexnow/) | Canonical hosts, Google/Bing/Yandex verification and IndexNow change notifications for Next.js 15.1+ App Router | — |
+| [mcp-tool-design](skills/mcp-tool-design/) | Offline guidance for designing and reviewing MCP servers, tool contracts, permissions and interoperability | — |
 
 > Note: `mica-gzh` (米卡微信公众号助手) has been moved to its official organization repository: **[krmeow/mica](https://github.com/krmeow/mica)**.
 
@@ -26,6 +27,7 @@ Then install individually:
 /plugin install precision-search@esyion-skills
 /plugin install china-color-palette@esyion-skills
 /plugin install webmaster-indexnow@esyion-skills
+/plugin install mcp-tool-design@esyion-skills
 ```
 
 Or browse interactively with `/plugin` → `Browse and install plugins` → `esyion-skills`.
@@ -51,7 +53,8 @@ esyion/
 └── skills/
     ├── precision-search/
     ├── china-color-palette/
-    └── webmaster-indexnow/
+    ├── webmaster-indexnow/
+    └── mcp-tool-design/
 ```
 
 Following the [Agent Skills](https://agentskills.io) convention also used by [anthropics/skills](https://github.com/anthropics/skills): each skill is a self-contained folder with a `SKILL.md` plus optional `references/`, `scripts/`, and `examples/`.

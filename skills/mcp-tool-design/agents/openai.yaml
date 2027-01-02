@@ -1,0 +1,4 @@
+interface:
+  display_name: "MCP 服务设计与标准化"
+  short_description: "指导 AI 按协议规范设计和验证 MCP 服务，明确工具边界并减少误调用"
+  default_prompt: "使用 $mcp-tool-design 按目标协议版本设计或审查 MCP 服务，明确工具职责、调用边界和验证方法。"

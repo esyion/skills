@@ -34,6 +34,15 @@
       "skills": [
         "./skills/webmaster-indexnow"
       ]
+    },
+    {
+      "name": "mcp-tool-design",
+      "description": "Offline guidance for designing and reviewing MCP servers, tool contracts, permissions and interoperability.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/mcp-tool-design"
+      ]
     }
   ]
 }
